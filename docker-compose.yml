@@ -1,0 +1,25 @@
+services:
+    php:
+        build:
+            context: .
+            target: dev
+        image: php:dev
+        env_file:
+            - .env
+            - .env.dev
+        environment:
+            APP_ENV: dev
+            XDEBUG_MODE: ${XDEBUG_MODE:-off}
+        volumes:
+            - .:/var/www/html:delegated
+    nginx:
+        image: nginx:alpine
+        volumes:
+            - .:/var/www/html:ro
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+        ports:
+            - "8080:80"
+        depends_on:
+            - php
+
+
